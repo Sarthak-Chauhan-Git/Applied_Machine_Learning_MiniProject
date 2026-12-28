@@ -46,6 +46,8 @@ def evaluate(frame, text_col="Full_Text", target_col="Category", group_col=None,
         raise RuntimeError("Group overlap.")
     if len(classes) < 2 or set(labels.iloc[train]) != set(classes):
         raise ValueError("Training groups do not contain all classes.")
+    if set(labels.iloc[test]) != set(classes):
+        raise ValueError("Test groups do not contain all classes; an all-class holdout is not supported by this split.")
 
     model = make_pipeline(TfidfVectorizer(ngram_range=(1, 2)), LinearSVC(C=0.1))
     model.fit(texts.iloc[train], labels.iloc[train])
