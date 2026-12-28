@@ -164,3 +164,14 @@ predict_news("The central bank raised interest rates as inflation increased")
 Sarthak Chauhan, Ravinder Singh and Anshul Ghildiyal. Developed as an applied machine learning mini project at UPES, with guidance from Dr. Sahinur Rahman Laskar.
 
 For questions, please open a repository issue. No formal publication identifier has been verified.
+
+## A stricter evaluation option
+
+The original notebook and saved model remain unchanged. The separate `evaluate_grouped.py` experiment removes exact normalized duplicate articles, checks for conflicting labels or group assignments, and fits TF-IDF and Linear SVM only on the training partition.
+
+```bash
+python evaluate_grouped.py news_classification_dataset.csv
+python -m unittest discover -s tests -v
+```
+
+When a verified story, source or template identifier is available, pass `--group column_name`. Exact deduplication alone does not eliminate near-identical templates, so a real-world external test set is still needed. The committed dataset is dominated by repeated category templates, so deduplication/group separation can leave classes without independent training or test examples. The evaluator deliberately refuses to report an all-class holdout when either partition lacks a class. The script is tested with synthetic cases, not an independently re-evaluated real-world benchmark.
