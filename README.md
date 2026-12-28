@@ -1,4 +1,4 @@
-# newsIQ: Multiclass News Article Classification Using Classical NLP 📰🧠
+# newsIQ — Multiclass news classification
 
 An Applied Machine Learning Mini Project (Experiment 10)
 School of Computer Science, UPES Dehradun
@@ -9,9 +9,15 @@ newsIQ is an end-to-end Natural Language Processing (NLP) system that automatica
 
 ## Architecture
 
-<!-- Replace with your architecture diagram, e.g. docs/architecture.png -->
+```mermaid
+flowchart LR
+  A[Article text] --> B[Text cleaning]
+  B --> C[TF-IDF vectorizer]
+  C --> D[Linear SVM]
+  D --> E[Predicted category]
+```
 
-`<img width="900" alt="newsIQ architecture" src="docs/architecture.png" />`
+The fitted preprocessing and classifier are reused during inference.
 
 ## ✨ Features
 
@@ -28,7 +34,7 @@ newsIQ is an end-to-end Natural Language Processing (NLP) system that automatica
 
 News websites publish large volumes of articles every day, and assigning each one to a category by hand is slow and inconsistent. A reliable automatic classifier reduces editorial effort and makes archives searchable. This project studies how far classical, interpretable text-classification methods can go on this task, how BoW and TF-IDF features compare, and, importantly, how evaluation can be misleading when a dataset contains repeated article templates. We therefore report not only the scores but also a candid analysis of their limits.
 
-## 📊 Performance
+## 📊 Historical experiment results (optimistic; see limitation)
 
 Stratified 80:20 train/test split plus 5-fold stratified cross-validation on the training set. All seven models use TF-IDF unigram + bigram features.
 
@@ -113,7 +119,7 @@ pip install -r requirements.txt
 **Run the experiments**
 
 ```bash
-jupyter notebook Exp10_News_Classification_MiniProject.ipynb
+jupyter notebook Exp10.ipynb
 ```
 
 Keep `news_classification_dataset.csv` beside the notebook for a reproducible real-dataset run, then select **Run All**.
@@ -134,7 +140,7 @@ predict_news("The central bank raised interest rates as inflation increased")
 
 | File                                          | Purpose                                                            |
 | --------------------------------------------- | ------------------------------------------------------------------ |
-| `Exp10_News_Classification_MiniProject.ipynb` | Full implementation, experiments, plots, evaluation, and inference |
+| `Exp10.ipynb` | Full implementation, experiments, plots, evaluation, and inference |
 | `app.py`                                      | newsIQ Streamlit frontend                                          |
 | `.streamlit/config.toml`                      | Streamlit theme configuration                                      |
 | `news_classification_dataset.csv`             | Kaggle news dataset                                                |
@@ -153,45 +159,8 @@ predict_news("The central bank raised interest rates as inflation increased")
 - Explainability with SHAP or LIME
 - Deployment via FastAPI/Flask, plus automated tests, experiment tracking, model monitoring, and data-drift detection
 
-## Contact
+## Contributors
 
-For any inquiries or feedback, please contact:
+Sarthak Chauhan, Ravinder Singh and Anshul Ghildiyal. Developed as an applied machine learning mini project at UPES, with guidance from Dr. Sahinur Rahman Laskar.
 
-**Name:** Sarthak Chauhan
-**System ID:** 590030655
-**Education:** B.Tech, UPES, Dehradun
-**Email:** sarthakchauhan5002@gmail.com
-**GitHub:** https://github.com/Sarthak-Chauhan-Git/Applied_Machine_Learning_MiniProject
-
-**Name:** Ravinder Singh
-**System ID:** 590030651
-**Education:** B.Tech, UPES, Dehradun
-**Email:** ravindersingh522876@gmail.com
-**GitHub:** https://github.com/Sarthak-Chauhan-Git/Applied_Machine_Learning_MiniProject
-
-**Name:** Anshul Ghildiyal
-**System ID:** 590031643
-**Education:** B.Tech, UPES, Dehradun
-**Email:** anshul.ghildiyal07@gmail.com
-**GitHub:** https://github.com/Sarthak-Chauhan-Git/Applied_Machine_Learning_MiniProject
-
-## Mentor
-
-**Dr. Sahinur Rahman Laskar**
-Assistant Professor (Senior Scale)
-School of Computer Science, UPES, Dehradun, India
-**Email:** sahinurlaskar.nits@gmail.com / sahinur.laskar@ddn.upes.ac.in
-
-## Citation
-
-```bibtex
-@misc{newsiq2026,
-  title={newsIQ: Multiclass News Article Classification Using Classical NLP and TF-IDF Features},
-  author={Sarthak Chauhan and Ravinder Singh and Anshul Ghildiyal and Sahinur Rahman Laskar},
-  year={2026},
-  eprint={<arXiv-ID>},
-  archivePrefix={arXiv},
-  primaryClass={cs.CL},
-  url={https://arxiv.org/abs/<arXiv-ID>}
-}
-```
+For questions, please open a repository issue. No formal publication identifier has been verified.
