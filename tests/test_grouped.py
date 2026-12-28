@@ -24,6 +24,16 @@ class NewsEvaluationTests(unittest.TestCase):
         self.assertEqual(result["train_groups"] + result["test_groups"], 10)
         self.assertEqual(result["train_articles"] + result["test_articles"], 20)
 
+    def test_single_class_per_group_cannot_report_all_class_holdout(self):
+        data = pd.DataFrame([
+            {"Full_Text": "football match recap", "Category": "Sports", "template": "s"},
+            {"Full_Text": "team tournament result", "Category": "Sports", "template": "s"},
+            {"Full_Text": "planet telescope observation", "Category": "Science", "template": "c"},
+            {"Full_Text": "orbit space experiment", "Category": "Science", "template": "c"},
+        ])
+        with self.assertRaisesRegex(ValueError, "groups do not contain all classes"):
+            evaluate(data, group_col="template", test_size=0.5)
+
     def test_conflicting_labels_rejected(self):
         data = self.sample()
         data.loc[1, "Full_Text"] = data.loc[0, "Full_Text"]
