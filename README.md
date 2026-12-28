@@ -174,4 +174,4 @@ python evaluate_grouped.py news_classification_dataset.csv
 python -m unittest discover -s tests -v
 ```
 
-When a verified story, source or template identifier is available, pass `--group column_name`. Exact deduplication alone does not eliminate near-identical templates, so a real-world external test set is still needed. Four synthetic unit tests passed locally; the actual dataset has not been re-evaluated with this script.
+When a verified story, source or template identifier is available, pass `--group column_name`. Exact deduplication alone does not eliminate near-identical templates, so a real-world external test set is still needed. The committed dataset is dominated by repeated category templates, so deduplication/group separation can leave classes without independent training or test examples. The evaluator deliberately refuses to report an all-class holdout when either partition lacks a class. The script is tested with synthetic cases, not an independently re-evaluated real-world benchmark.
